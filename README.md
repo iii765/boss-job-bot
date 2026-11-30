@@ -1,7 +1,10 @@
-# BOSS 直聘批量投递自动化（嵌入式方向）
+# BOSS 直聘批量投递自动化 · 嵌入式软件方向
+
+> **本项目专为「嵌入式软件 / 单片机 / MCU / 固件」方向设计**，筛选规则、技能词典、话术模板都是按这个方向的招聘特点打磨的。
+> 换其他方向（Java 后端、前端、产品等）需要改 `matcher.py` 的方向词表，详见文末「适配其他方向」。
 
 一个基于 **裸 CDP**（Chrome DevTools Protocol）的求职自动化工具，2026 年 11 月实测跑通。
-四天投递 70 家公司，零风控。
+四天投递 70 家公司，零风控触发。
 
 > 项目起点很朴素：手动在 BOSS 上翻岗位、读 JD、写招呼语，一天只能投 5-10 家，还经常读到薪资虚标的岗位浪费额度。
 > 于是把「采集 → 筛选 → 定制招呼 → 投递」整条链路自动化。
@@ -144,6 +147,29 @@ data/sent.jsonl   投递记录
 
 ---
 
+## 适用方向
+
+**开箱即用**：嵌入式软件、单片机开发、MCU、固件、驱动/BSP。
+
+**需要改造**（改 `matcher.py` 里的方向词表，约 1 小时）：
+Java/前端/后端、算法、产品经理、测试、运营等任何非嵌入式方向。
+
+原因见下表——只有搜索参数是配置项，方向判断逻辑是硬编码的：
+
+| 项 | 位置 | 是否可配 |
+|---|---|---|
+| 搜索关键词 | `config.json` → `search.keywords` | ✅ |
+| 目标城市 | `config.json` → `search.cities` | ✅ |
+| 薪资区间 | `config.json` → `search.salary_*` | ✅ |
+| 公司黑名单 | `config.json` → `filters.exclude_company_keywords` | ✅ |
+| 标题排除词 | `config.json` → `filters.exclude_title_keywords` | ✅ |
+| 招呼语（固定/LLM） | `config.json` → `message` / `llm` | ✅ |
+| 简历信息 | `profile.json` | ✅ |
+| **方向白名单** | `matcher.py` → `MCU_RTOS_STRONG` / `MCU_RTOS_WEAK` | ❌ 硬编码 |
+| **方向排除表** | `matcher.py` → `DIRECTION_EXCLUDE`（47 项） | ❌ 硬编码 |
+| **经验/学历/级别过滤** | `matcher.py` → `EXP_REJECT` / `SCHOOL_BAD` / `SENIOR_BAD` | ❌ 硬编码 |
+| **LLM 提示词与技能词典** | `llm_message.py` / `jd_message.py` | ❌ 硬编码 |
+
 ## 快速开始
 
 ### 环境
@@ -257,6 +283,41 @@ AUTO.bat send 10        投递 10 条
 本项目仅供**个人求职效率优化**使用。使用时请遵守目标平台的用户协议，控制请求频率，不要用于骚扰 HR、批量注册、爬取售卖数据等用途。因使用不当导致的账号风险由使用者自行承担。
 
 ---
+
+## 适配其他方向
+
+要把这个工具用于其他岗位方向，按顺序改三处：
+
+**① `matcher.py` 的方向词表**
+
+```python
+# 原来（嵌入式）
+MCU_RTOS_STRONG = ["嵌入式软件", "单片机", "mcu", "固件开发", ...]
+
+# 改成（例如 Java 后端）
+MCU_RTOS_STRONG = ["java", "spring", "后端开发", "服务端", ...]
+DIRECTION_EXCLUDE = ["前端", "算法", "嵌入式", "测试", ...]
+```
+
+**② `llm_message.py` 的 SYSTEM 提示词**
+
+里面写了嵌入式背景和项目示例（STM32L471、FreeRTOS 之类），要换成目标方向的。
+
+**③ `jd_message.py` 的技能词典**
+
+```python
+# 现在是 STM32 / GD32 / MCU / Cortex-M / FreeRTOS / uC/OS ...
+# 改成目标方向的技术栈
+```
+
+改完跑 `python send_cdp.py --limit 1 --dry`，看生成的招呼语对不对，再真投。
+
+## 已知限制
+
+- **只适配 BOSS 直聘网页端**版式。平台改版后 DOM 选择器可能要跟着调。
+- **不做简历投递**，只发文字招呼语（图片简历功能默认关闭）。
+- **不处理验证码**，遇到安全验证会直接失败退出。
+- 单账号单实例，不支持并发多账号。
 
 ## License
 
