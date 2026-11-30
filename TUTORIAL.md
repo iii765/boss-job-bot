@@ -136,38 +136,56 @@ python open_chat.py
 
 ```jsonc
 {
-  "name": "张三",
-  "phone": "13800138000",
-  "email": "zhangsan@example.com",
-  "school": "XX 大学",
+  "name": "你的名字",
+  "phone": "your-phone-number",
+  "email": "your@email.com",
+  "school": "你的大学",
   "major": "电子信息工程",
-  "grade": "2027 届本科",
-  "intent": "嵌入式软件工程师",
+  "grade": "2027届本科",
+  "intent": "嵌入式软件开发工程师",
+  "city_preference": ["深圳", "东莞", "宁波"],
 
-  // 你的技能，按熟练度排序。matcher.py 用它算技能匹配分
-  "top_skills": ["STM32", "FreeRTOS", "C"],
-  "core_skills": ["UART", "SPI", "I2C", "CAN", "PCB 设计"],
+  // 技能，按熟练度排序。matcher.py 用它算技能匹配分
+  "top_skills": ["STM32", "FreeRTOS", "C 语言", "UART/SPI/I2C 驱动"],
+  "core_skills": [ ... ],   // 结构见 profile.example.json
 
   // 岗位标题里出现这些词会加分
-  "title_positive": ["嵌入式", "单片机", "MCU"],
-  "title_strong": ["嵌入式软件", "单片机开发"],
+  "title_positive": ["嵌入式", "单片机", "固件", "mcu", "电子工程师", "驱动"],
+  "title_strong": ["嵌入式软件", "嵌入式开发", "单片机开发", "嵌入式工程师"],
 
   // 简历亮点，AI 生成话术时会引用
   "highlights": [
-    "在 STM32L471 上用 DMA + 空闲中断 + 环形缓冲实现串口收数据",
-    "SPI Flash 参数存储，做过掉电保护",
-    "GD32F407 上移植 FreeRTOS，按 BSP/通用库/应用层分层"
+    "用 STM32F103 的 UART + DMA + 空闲中断接收不定长数据，解决过高帧率下的丢包问题",
+    "用 SPI Flash 做参数存储，实现了双区备份 + CRC 校验，掉电后配置不丢",
+    "在 Cortex-M4 平台移植 FreeRTOS，按 BSP / 中间件 / 应用分三层，任务间用队列和信号量通信"
   ],
 
-  "internships": [ ... ],
-  "projects": [ ... ],
-  "honors": [ ... ]
+  "internships": [ ... ],   // 实习经历
+  "projects": [ ... ],      // 项目经历
+  "honors": [ ... ]         // 奖项
 }
 ```
 
-**重点**：`highlights` 决定 AI 生成的话术质量。写得越具体（有器件型号、有手法、有结果），生成的话术越像真人。
+完整字段见仓库里的 `profile.example.json`。
 
-不要写「熟悉 STM32」，要写「用 STM32L471 做了 XX，踩过 YY 坑」。
+**重点**：`highlights` 决定 AI 生成的话术质量。
+
+每条都要包含三样东西：
+
+| 要素 | 例子 |
+|---|---|
+| 具体名词（型号/框架/工具） | STM32F103、SPI Flash、FreeRTOS |
+| 做了什么 | UART + DMA + 空闲中断接收不定长数据 |
+| 结果或踩过的坑 | 解决过高帧率下的丢包问题 |
+
+对比一下：
+
+```
+❌ 熟悉 STM32、FreeRTOS，有嵌入式开发经验
+✅ 在 Cortex-M4 平台移植 FreeRTOS，按 BSP / 中间件 / 应用分三层，任务间用队列通信
+```
+
+第二句 AI 能直接引用进招呼语，第一句它只能编。
 
 ---
 

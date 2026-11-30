@@ -1,132 +1,91 @@
 {
+  "_说明": "这是示例文件。复制成 profile.json 后填写你自己的信息。highlights 写得越具体（有型号、有手法、有结果），AI 生成的话术质量越高。",
   "name": "你的名字",
   "phone": "your-phone-number",
   "email": "your@email.com",
-  "school": "XX 大学",
+  "school": "你的大学",
   "major": "电子信息工程",
   "grade": "2027届本科",
   "intent": "嵌入式软件开发工程师",
   "city_preference": [
     "深圳",
-    "上海",
-    "珠海"
+    "东莞",
+    "宁波"
   ],
-  "top_skills": "STM32/GD32、FreeRTOS、C 语言与 UART/SPI/I²C/DMA 驱动",
+  "top_skills": [
+    "STM32",
+    "FreeRTOS",
+    "C 语言",
+    "UART/SPI/I2C 驱动"
+  ],
   "core_skills": [
     {
-      "name": "STM32/Cortex-M",
+      "name": "STM32/ARM Cortex-M",
       "aliases": [
         "stm32",
         "cortex-m",
         "单片机",
         "mcu"
       ],
-      "weight": 3
+      "weight": 1.0
     },
     {
-      "name": "FreeRTOS/RTOS",
+      "name": "FreeRTOS",
       "aliases": [
         "freertos",
         "rtos",
-        "实时操作系统",
-        "多任务"
+        "实时操作系统"
       ],
-      "weight": 3
+      "weight": 1.0
     },
     {
-      "name": "C/C++",
+      "name": "C 语言",
       "aliases": [
         "c语言",
-        "c/c++",
-        "嵌入式c",
-        "c++"
+        "embedded c",
+        "嵌入式c"
       ],
-      "weight": 3
+      "weight": 0.9
     },
     {
-      "name": "通信外设",
+      "name": "通信接口",
       "aliases": [
         "uart",
         "usart",
         "spi",
         "i2c",
-        "i²c",
-        "串口",
         "can"
       ],
-      "weight": 2
+      "weight": 0.9
     },
     {
-      "name": "DMA/中断",
-      "aliases": [
-        "dma",
-        "空闲中断",
-        "环形缓冲",
-        "中断"
-      ],
-      "weight": 2
-    },
-    {
-      "name": "驱动/BSP",
+      "name": "驱动开发",
       "aliases": [
         "驱动",
         "bsp",
-        "hal",
-        "寄存器",
-        "固件"
+        "外设驱动"
       ],
-      "weight": 2
+      "weight": 0.8
     },
     {
-      "name": "GD32",
+      "name": "PCB 设计",
       "aliases": [
-        "gd32"
+        "pcb",
+        "原理图",
+        "altium",
+        "立创eda"
       ],
-      "weight": 2
+      "weight": 0.6
     },
     {
-      "name": "ADC/PWM/DAC",
-      "aliases": [
-        "adc",
-        "pwm",
-        "dac",
-        "定时器",
-        "pid"
-      ],
-      "weight": 1
-    },
-    {
-      "name": "Linux",
-      "aliases": [
-        "linux",
-        "qemu",
-        "内核"
-      ],
-      "weight": 1
-    },
-    {
-      "name": "仪器调试",
+      "name": "调试工具",
       "aliases": [
         "示波器",
         "逻辑分析仪",
-        "原理图",
-        "pcb"
+        "jlink",
+        "stlink"
       ],
-      "weight": 1
-    },
-    {
-      "name": "电机控制",
-      "aliases": [
-        "电机控制",
-        "直流电机",
-        "霍尔编码器",
-        "编码器",
-        "闭环",
-        "pid",
-        "步进",
-        "电机驱动"
-      ],
-      "weight": 2
+      "weight": 0.6
     }
   ],
   "title_positive": [
@@ -134,45 +93,55 @@
     "单片机",
     "固件",
     "mcu",
-    "驱动",
-    "firmware",
-    "rtos",
-    "底层",
-    "控制",
-    "stm32",
-    "iot",
-    "bsp"
+    "电子工程师",
+    "驱动"
   ],
   "title_strong": [
     "嵌入式软件",
     "嵌入式开发",
-    "单片机",
-    "固件工程师",
-    "嵌入式工程师",
-    "mcu",
-    "stm32",
-    "rtos",
-    "freertos",
-    "嵌入式应用"
+    "单片机开发",
+    "嵌入式工程师"
   ],
+  "_highlights_写法": "每条都要有①具体名词（型号/框架/工具）②做了什么 ③结果或踩过的坑。不要写「熟悉 XX」。",
   "highlights": [
-    "实习期间负责海洋浮标释放控制模块，基于 STM32L471 完成串口/SPI Flash/I²C RTC 驱动与电机控制接口",
-    "在 GD32F407 上移植 FreeRTOS 与 letter-shell，做过 BSP 分层与 UART DMA + 空闲中断接收链路",
-    "有全国大学生电子设计竞赛（单目视觉测量系统，队长）与直流电机 PID 闭环控制项目经历"
+    "用 STM32F103 的 UART + DMA + 空闲中断接收不定长数据，解决过高帧率下的丢包问题",
+    "用 SPI Flash 做参数存储，实现了双区备份 + CRC 校验，掉电后配置不丢",
+    "在 Cortex-M4 平台移植 FreeRTOS，按 BSP / 中间件 / 应用分三层，任务间用队列和信号量通信"
   ],
   "internships": [
-    "都森（江西）电子科技有限公司 · 嵌入式软件开发实习生（2026.07—2026.09）",
-    "深圳鸿智鑫电子科技有限公司 · 电子工程师助理（2026.01—2026.03）"
+    {
+      "company": "某某科技有限公司",
+      "role": "嵌入式软件开发实习生",
+      "period": "2026.07-2026.09",
+      "duty": "负责外设驱动编写与软硬件联调"
+    },
+    {
+      "company": "某某电子有限公司",
+      "role": "硬件测试实习生",
+      "period": "2026.01-2026.03",
+      "duty": "负责板级测试与问题定位"
+    }
   ],
   "projects": [
-    "直流电机速度与位置闭环控制系统（STM32F103 + A4950 + 霍尔编码器 + PID）",
-    "FreeRTOS 多任务外设控制与串口调试系统（UART 循环 DMA + letter-shell）",
-    "全国大学生电子设计竞赛 · 单目视觉测量系统（OpenMV + STM32，队长）"
+    {
+      "name": "直流电机闭环控制",
+      "stack": "STM32 + H 桥驱动 + 编码器 + PID",
+      "detail": "实现速度环与位置环，调通过超调与稳态误差"
+    },
+    {
+      "name": "多任务外设控制系统",
+      "stack": "FreeRTOS + UART + 定时器",
+      "detail": "多任务调度 + 命令解析 + 日志输出"
+    },
+    {
+      "name": "学科竞赛项目",
+      "stack": "STM32 + 传感器",
+      "detail": "负责主控软件与数据处理"
+    }
   ],
   "honors": [
     "大学英语四级",
-    "南昌理工学院一等奖学金",
-    "校优秀共青团员",
-    "电子协会技术部副部长"
+    "校级奖学金",
+    "学科竞赛省级奖项"
   ]
 }
