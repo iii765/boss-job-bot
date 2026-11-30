@@ -1,0 +1,42 @@
+# ===== 绝不能提交 =====
+data/chrome_profile/
+data/archive/
+profile.json
+
+# ===== 个人资料 =====
+data/*.doc
+data/*.docx
+data/*.jpg
+data/*.jpeg
+data/*.png
+data/custom_image/
+data/debug/
+data/简历*/
+
+# ===== 运行时数据（含真实 HR/公司/消息）=====
+data/sent.jsonl
+data/sent_gui.jsonl
+data/skip_jobs.json
+data/seen_jobs.json
+data/llm_cache.json
+data/llm_usage.jsonl
+data/jobs_cdp.json
+data/jobs.json
+data/daily_jobs_*.json
+data/collect_offset.json
+data/scheduler_state.json
+data/latest_summary.json
+data/salary_round.json
+data/profile_draft.json
+data/auto_log/
+data/*.xlsx
+
+# ===== 工具产物 =====
+.workbuddy/
+.omx/
+codex/
+__pycache__/
+*.pyc
+config.json
+START.bat
+OPEN_BROWSER.bat

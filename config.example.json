@@ -1,0 +1,499 @@
+{
+  "resume_path": "data/resume.docx",
+  "profile_path": "profile.json",
+  "search": {
+    "cities": [
+      {
+        "name": "深圳",
+        "code": "101280600"
+      },
+      {
+        "name": "上海",
+        "code": "101020100"
+      },
+      {
+        "name": "珠海",
+        "code": "101280700"
+      },
+      {
+        "name": "广州",
+        "code": "101280100"
+      },
+      {
+        "name": "东莞",
+        "code": "101281600"
+      },
+      {
+        "name": "苏州",
+        "code": "101190400"
+      },
+      {
+        "name": "杭州",
+        "code": "101210100"
+      },
+      {
+        "name": "厦门",
+        "code": "101230200"
+      },
+      {
+        "name": "惠州",
+        "code": "101280300"
+      },
+      {
+        "name": "武汉",
+        "code": "101200100"
+      },
+      {
+        "name": "宁波",
+        "code": "101210400"
+      },
+      {
+        "name": "成都",
+        "code": "101270100"
+      },
+      {
+        "name": "西安",
+        "code": "101110100"
+      },
+      {
+        "name": "合肥",
+        "code": "101220100"
+      },
+      {
+        "name": "长沙",
+        "code": "101250100"
+      },
+      {
+        "name": "南京",
+        "code": "101190100"
+      },
+      {
+        "name": "佛山",
+        "code": "101280800"
+      },
+      {
+        "name": "济南",
+        "code": "101120100"
+      },
+      {
+        "name": "郑州",
+        "code": "101180100"
+      },
+      {
+        "name": "天津",
+        "code": "101030100"
+      },
+      {
+        "name": "重庆",
+        "code": "101040100"
+      },
+      {
+        "name": "大连",
+        "code": "101070200"
+      },
+      {
+        "name": "福州",
+        "code": "101230100"
+      },
+      {
+        "name": "南昌",
+        "code": "101240100"
+      },
+      {
+        "name": "青岛",
+        "code": "101120200"
+      },
+      {
+        "name": "无锡",
+        "code": "101190200"
+      }
+    ],
+    "city": "101280600",
+    "city_name": "深圳",
+    "keywords": [
+      "嵌入式软件",
+      "单片机",
+      "嵌入式开发",
+      "单片机开发",
+      "嵌入式校招",
+      "嵌入式应届",
+      "STM32",
+      "物联网",
+      "智能硬件",
+      "汽车电子",
+      "工控",
+      "MCU开发"
+    ],
+    "pages_per_keyword": 3,
+    "salary_min_k": 7,
+    "salary_max_k": 15,
+    "salary_bands": [
+      {
+        "round": 1,
+        "label": "5-10K",
+        "code": "404",
+        "note": "第一轮：平台 5-10K 档，实际再按 7-13K 严格过滤"
+      },
+      {
+        "round": 2,
+        "label": "10-15K",
+        "code": "405",
+        "note": "第二轮：平台 10-15K 档（若页面显示为 10-20K 则以实际为准），实际仍按 7-13K 严格过滤"
+      }
+    ],
+    "company_size_min": 100,
+    "registered_capital_min_wan": 200,
+    "fetch_detail": false,
+    "detail_limit": 0,
+    "max_navigations_per_run": 12,
+    "nav_delay_sec": [
+      20,
+      45
+    ],
+    "security_cooldown_min": 60
+  },
+  "filters": {
+    "exclude_title_keywords": [
+      "销售",
+      "讲师",
+      "培训",
+      "招生",
+      "课程顾问",
+      "Java",
+      "前端",
+      "后端",
+      "Web",
+      "算法工程师",
+      "产品经理",
+      "运维",
+      "UI",
+      "测试工程师",
+      "硬件工程师",
+      "结构",
+      "FAE",
+      "售后",
+      "采购",
+      "工艺",
+      "机械",
+      "单片机培训",
+      "实习生招聘专员"
+    ],
+    "exclude_company_keywords": [
+      "培训机构",
+      "教育咨询",
+      "人力资源",
+      "劳务派遣",
+      "施耐德",
+      "海能达",
+      "华为",
+      "中兴",
+      "海康",
+      "大华",
+      "联想",
+      "小米",
+      "OPPO",
+      "vivo",
+      "荣耀",
+      "TCL",
+      "格力",
+      "美的",
+      "海尔",
+      "比亚迪",
+      "宁德时代",
+      "蔚来",
+      "小鹏",
+      "理想",
+      "大疆",
+      "汇川",
+      "京东方",
+      "歌尔",
+      "立讯",
+      "闻泰",
+      "华勤",
+      "龙旗",
+      "紫光",
+      "兆易",
+      "汇顶",
+      "恒玄",
+      "炬芯",
+      "全志",
+      "瑞芯微",
+      "晶晨",
+      "乐鑫",
+      "博通集成",
+      "联芸",
+      "中科曙光",
+      "平头哥",
+      "施耐德电气",
+      "西门子",
+      "博世",
+      "大陆",
+      "采埃孚",
+      "视源",
+      "CVTE",
+      "凯格",
+      "企业管理咨询",
+      "管理咨询",
+      "人才服务",
+      "中介",
+      "外包",
+      "移远",
+      "quectel",
+      "科大智能",
+      "威胜",
+      "麦澜德",
+      "冠捷"
+    ],
+    "reject_experience_keywords": [
+      "1-3年",
+      "2年以上",
+      "3-5年",
+      "3年以上",
+      "5-10年",
+      "10年以上",
+      "5年以上"
+    ],
+    "accept_experience_keywords": [
+      "经验不限",
+      "在校/应届",
+      "应届生",
+      "应届",
+      "1年以内",
+      "无经验",
+      "在校生",
+      "不限"
+    ]
+  },
+  "match": {
+    "min_score": 57,
+    "max_results": 300
+  },
+  "message": {
+    "templates": [
+      "{hr}您好！我是2027届电子信息工程本科生，有嵌入式软件研发及硬件调试实习经历，熟悉STM32、FreeRTOS、常见通信协议及PCB设计。看到「{job}」这个岗位比较匹配，方便进一步交流吗？",
+      "您好，关注到{company}在招「{job}」。我做过STM32底层驱动开发和软硬件联调，熟悉UART/SPI/I2C与FreeRTOS，想了解下这个岗位更偏驱动还是应用层？",
+      "{hr}您好，打扰了。我是应届电子信息工程本科，实习期间做过串口、SPI Flash、I2C RTC驱动和电机控制接口。想请您看下我的简历，「{job}」这个方向我很感兴趣。",
+      "您好！我在找嵌入式软件方向的机会，看到「{job}」和我的项目经历（STM32+FreeRTOS+常见通信协议）比较接近，能独立完成基础驱动开发和软硬件联调，想进一步沟通。",
+      "HR您好，请问「{job}」这个岗位还在招吗？我是2027届电子信息工程本科生，熟悉STM32/GD32、FreeRTOS和PCB设计，有嵌入式软件研发与硬件调试的实习经历，方便聊两句吗？",
+      "「{job}」这个岗位我看到好几次了，一直想投。我是2027届电子信息工程本科，做过STM32驱动和FreeRTOS项目，也画过PCB，请问还考虑应届生吗？",
+      "您好，冒昧打扰。「{job}」看起来和我做的方向很接近——STM32底层驱动、UART/SPI/I2C、FreeRTOS，实习时独立做过驱动开发和联调，想请您看下简历。",
+      "{hr}您好，我是电子信息工程2027届本科，最近在找嵌入式软件的机会。{company}的「{job}」比较符合我的经历，方便的话想跟您了解下岗位情况。",
+      "您好！看到{company}在招{job}。我熟悉STM32系列MCU、常见通信协议和PCB设计，实习做过控制模块的驱动开发，想请教一下这个岗位的技术栈。",
+      "HR您好，想应聘「{job}」。我是2027届电子信息工程本科，嵌入式软件和硬件调试都做过，能独立完成驱动开发和软硬件联调，简历可以发您看看吗？",
+      "您好，打扰一下。「{job}」还在招人吗？我是应届生，做过STM32/GD32驱动、FreeRTOS任务调度和串口/SPI/I2C外设，希望有机会聊聊。",
+      "{hr}好，我是2027届电子信息工程本科生，正在找嵌入式软件方向的岗位。看到{company}的「{job}」，感觉匹配度不错，方便进一步沟通吗？",
+      "您好！我投「{job}」这个岗位。做过STM32底层驱动、I2C/SPI/UART外设和PCB设计，实习期间负责过一个控制模块的软硬件联调，想请您看下简历。",
+      "HR您好，冒昧请教：{company}的「{job}」对经验要求高吗？我是2027届电子信息工程本科，有嵌入式和硬件调试的实习经历，如果合适想进一步沟通。",
+      "您好，看到「{job}」这个岗位。我是应届电子信息工程本科，STM32、FreeRTOS、常见通信协议都比较熟，做过驱动开发和联调，方便聊两句吗？",
+      "{hr}您好！简单介绍下：2027届电子信息工程本科，熟悉STM32/GD32和FreeRTOS，做过串口、SPI Flash、I2C RTC驱动与电机控制接口。对「{job}」很感兴趣，期待您的回复。"
+    ],
+    "image_note": "上面是简历速览图，完整版简历我也可以随时发您。",
+    "max_len": 280,
+    "fixed_text": "HR您好！我是2027届电子信息工程本科生，有嵌入式软件研发及硬件调试实习经历，熟悉STM32、FreeRTOS、常见通信协议及PCB设计，能够独立完成基础驱动开发和软硬件联调。对贵公司的嵌入式研发岗位很感兴趣，方便进一步交流吗？"
+  },
+  "images": [],
+  "auto_card": false,
+  "card_path": "data/简历原图.jpg",
+  "limits": {
+    "max_per_run": 130,
+    "max_per_day": 130,
+    "delay_min_sec": 90,
+    "delay_max_sec": 900,
+    "gap_sigma": 0.48,
+    "action_delay_ms": [
+      600,
+      1500
+    ],
+    "daily_ramp": [
+      45,
+      75,
+      105,
+      130
+    ]
+  },
+  "browser": {
+    "mode": "cdp",
+    "cdp_url": "data/resume.docx",
+    "chrome_exe": "data/resume.docx",
+    "headless": false,
+    "user_data_dir": "data/chrome_profile",
+    "slow_mo_ms": 60,
+    "extra_args": []
+  },
+  "selectors": {
+    "logged_in": [
+      ".user-nav",
+      ".nav-figure",
+      ".geek-header .user-info",
+      "a[href*='/web/geek/recommend']"
+    ],
+    "login_qr": [
+      ".boss-login-dialog .scan-app-wrapper .qr-code-box",
+      ".boss-login-dialog .qr-code-box",
+      ".boss-login-dialog",
+      ".qr-code-box",
+      ".qrcode-img",
+      "img[src*='qrcode']"
+    ],
+    "job_card": [
+      "li.job-card-box",
+      ".job-card-box",
+      ".job-card-wrap",
+      "ul.rec-job-list > li",
+      ".job-card-wrapper",
+      ".job-list-wrapper .job-card-wrapper"
+    ],
+    "f_title": [
+      "a.job-name",
+      ".job-title .job-name",
+      ".job-name",
+      ".job-card-left .job-name"
+    ],
+    "f_salary": [
+      "span.job-salary",
+      ".job-salary",
+      ".salary",
+      ".job-card-left .salary"
+    ],
+    "f_company": [
+      "span.boss-name",
+      "a.boss-info",
+      ".company-name",
+      ".job-card-right .company-name"
+    ],
+    "f_tags": [
+      "ul.tag-list li",
+      ".tag-list li",
+      ".job-info .tag-list li"
+    ],
+    "f_area": [
+      "span.company-location",
+      ".company-location",
+      ".job-area"
+    ],
+    "f_hr": [
+      ".info-public",
+      ".recruiter-name"
+    ],
+    "f_link": [
+      "a[href*='job_detail']",
+      "a.job-name"
+    ],
+    "detail_jd": [
+      ".job-sec-text",
+      ".job-detail-body",
+      ".job-detail-card",
+      ".job-detail-section .text",
+      ".job-description"
+    ],
+    "chat_button": [
+      ".btn-startchat",
+      ".job-card-left .start-chat-btn",
+      ".start-chat-btn",
+      "button:has-text('立即沟通')",
+      "a:has-text('立即沟通')",
+      ".btn-v2.btn-startchat",
+      "div.guide-download-app-v62",
+      "div.app-icon-des-v62"
+    ],
+    "chat_input": [
+      "#chat-input",
+      ".chat-input",
+      "textarea.chat-input",
+      "div[contenteditable='true']",
+      "[contenteditable='true']",
+      ".input-area textarea",
+      "textarea"
+    ],
+    "chat_send": [
+      ".btn-send",
+      "button.btn-send",
+      ".chat-send",
+      "button:has-text('发送')",
+      "a:has-text('发送')"
+    ],
+    "chat_image_button": [
+      ".upload-pic-btn",
+      ".btn-upload",
+      "[title='图片']",
+      "[title='发送图片']",
+      ".icon-picture",
+      ".chat-tool-wrap .image"
+    ],
+    "chat_file_input": [
+      "input[type='file'][accept*='image']",
+      ".upload-input",
+      "input[type='file']",
+      "input"
+    ],
+    "chat_image_confirm": [
+      "[class*='preview'] button:has-text('发送')",
+      ".preview-send",
+      ".image-preview .btn-send",
+      ".btn-sure"
+    ],
+    "chat_container": [
+      ".chat-message-main",
+      ".chat-container",
+      ".chat-dialog",
+      ".dialog-wrap",
+      ".chat-main"
+    ],
+    "anti_bot": [
+      "#nc_1_wrapper",
+      ".verify-wrap",
+      "[class*='captcha']",
+      "[class*='verify-box']"
+    ],
+    "detail_salary": [
+      ".job-primary .salary",
+      ".job-banner .salary",
+      ".info-primary .salary",
+      ".job-detail .salary",
+      "span.salary",
+      ".salary"
+    ]
+  },
+  "image_pool": [
+    "data/简历原图.jpg",
+    "data/简历原图_02.jpg",
+    "data/简历原图_03.jpg",
+    "data/简历原图_04.jpg",
+    "data/简历原图_05.jpg",
+    "data/简历原图_06.jpg"
+  ],
+  "windows": [
+    {
+      "name": "上午",
+      "start": "08:30",
+      "end": "12:00",
+      "quota": 57
+    },
+    {
+      "name": "下午",
+      "start": "13:30",
+      "end": "18:00",
+      "quota": 73
+    }
+  ],
+  "per_job_image": false,
+  "llm": {
+    "enabled": false,
+    "base_url": "data/resume.docx",
+    "model": "deepseek-chat",
+    "api_key_env": "DEEPSEEK_API_KEY",
+    "api_key": "",
+    "temperature": 0.85,
+    "max_tokens": 700,
+    "timeout_sec": 60,
+    "retries": 1,
+    "daily_cap": 150,
+    "min_len": 180,
+    "max_len": 430,
+    "sim_limit": 0.6,
+    "cache": true,
+    "resume_files": [
+      "resume.docx"
+    ]
+  }
+}
