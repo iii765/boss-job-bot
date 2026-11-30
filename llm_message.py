@@ -222,7 +222,9 @@ def load_resume_text(cfg: dict, limit: int = 1600) -> str:
     cands = []
     if key:
         cands.append(Path(key))
-    cands += [ROOT / "data" / "游仁杰简历.docx", ROOT / "data" / "游仁杰简历.doc"]
+    # 简历文件名从 config.llm.resume_files 读，不再写死
+    for fn in (cfg.get("llm", {}).get("resume_files") or []):
+        cands.append(ROOT / "data" / str(fn))
     try:
         cands += sorted((ROOT / "data").glob("*简历*.docx"),
                         key=lambda p: p.stat().st_mtime, reverse=True)[:2]
