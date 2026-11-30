@@ -40,6 +40,18 @@ STACK_WORDS = [
 _ALIAS_INDEX: dict[str, str] = {}
 
 
+def configure(cfg: dict) -> None:
+    """由调用方在启动时注入技能词典（config.direction.skill_dict）。
+
+    没配置就沿用默认的嵌入式词表。
+    """
+    global STACK_WORDS
+    d = cfg.get("direction") or {}
+    skills = d.get("skill_dict")
+    if isinstance(skills, list) and skills:
+        STACK_WORDS = [str(x) for x in skills]
+
+
 def _build_alias_index(profile: dict) -> dict[str, str]:
     """alias(小写) -> core_skill name"""
     idx = {}

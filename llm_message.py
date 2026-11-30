@@ -170,21 +170,30 @@ def _save_cache(cache: dict) -> None:
 
 # ------------------------------------------------------------------ prompt
 
+_BG = ""   # 方向背景，可由 config.direction.llm_background 注入
+
+
+def configure(cfg: dict) -> None:
+    """由调用方在启动时注入方向背景（可选）。"""
+    global _BG
+    d = cfg.get("direction") or {}
+    _BG = str(d.get("llm_background") or "").strip()
+
+
 SYSTEM = (
     "你是一名 2027 届应届生，在 BOSS直聘 上给 HR 发**第一条消息**。\n"
     "这不是寒暄，是一封 250~380 字的短信：让对方看出你真的读了 JD，并且愿意回一句。\n"
     "\n"
     "结构（严格按顺序，内容必须来自事实表）：\n"
     "1) 开头一句自报：姓名 + 学校 + 专业 + 届别 + 想投这个岗（可带\"实习/校招\"字样）。\n"
-    "2) 先引用 JD 的原话或技术点（例如\"您岗位里写的 UART/I2C/SPI 外设驱动调试\"，\n"
+    "2) 先引用 JD 的原话或技术点（直接抄对方写的那个词），\n"
     "   要像真读过一样具体），再用 2~4 句逐条对应\"我做过的一件具体事\"。\n"
-    "   必须写出器件型号 / 外设 / 具体手法，例如：\n"
-    "   \"STM32L471 上 UART 用 DMA + 空闲中断 + 环形缓冲收数据\"\"SPI Flash 做参数存储\"\n"
-    "   \"I2C 接外部 RTC\"\"GD32F407 上移植 FreeRTOS，按 BSP / 通用库 / 应用层拆分，任务间用队列和互斥锁\"\n"
-    "3) 可选一句软性匹配：英语能力、看 datasheet / 寄存器手册、AI 工具辅助开发等。\n"
+    "   必须落到具体名词（产品型号 / 框架名 / 工具名 / 量化结果），不能只写\"熟悉 XX\"。\n"
+        "   颗粒度参考：把某指标从 A 优化到 B、用某方案解决某问题、踩过某个坑。\n"
+    "3) 可选一句软性匹配：语言能力、读一手文档的习惯、AI 工具辅助等。\n"
     "4) 最后一句必须是**一个具体的、对方一句话就能回答的问题**，例如：\n"
     "   \"实习的到岗时间能不能按学期安排\"\"这个岗后续是笔试还是直接面试\"\n"
-    "   \"2027 届是否开放\"\"团队现在主要用哪套 RTOS\"\n"
+    "   \"2027 届是否开放\"\"团队这块目前主要用什么技术栈\"\n"
     "\n"
     "硬性要求：\n"
     "- 只能使用事实表里的内容；表里没有的器件、项目、公司、奖项一律不许编。\n"
@@ -213,7 +222,7 @@ def load_resume_text(cfg: dict, limit: int = 1600) -> str:
     cands = []
     if key:
         cands.append(Path(key))
-    cands += [ROOT / "data" / f for f in (cfg.get("llm", {}).get("resume_files") or [])]
+    cands += [ROOT / "data" / "游仁杰简历.docx", ROOT / "data" / "游仁杰简历.doc"]
     try:
         cands += sorted((ROOT / "data").glob("*简历*.docx"),
                         key=lambda p: p.stat().st_mtime, reverse=True)[:2]

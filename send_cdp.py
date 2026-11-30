@@ -30,6 +30,14 @@ from cdp_client import CDP, CDPError
 
 ROOT = Path(__file__).resolve().parent
 CFG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+
+# 把 config.direction 注入到话术模块（技能词典 / 方向背景）
+try:
+    import llm_message as _lm, jd_message as _jm
+    _lm.configure(CFG)
+    _jm.configure(CFG)
+except Exception:
+    pass
 PROF = json.loads((ROOT / "profile.json").read_text(encoding="utf-8"))
 SENT = ROOT / "data" / "sent.jsonl"
 

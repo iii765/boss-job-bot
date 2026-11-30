@@ -313,8 +313,8 @@
   },
   "browser": {
     "mode": "cdp",
-    "cdp_url": "data/resume.docx",
-    "chrome_exe": "data/resume.docx",
+    "cdp_url": "http://127.0.0.1:9222",
+    "chrome_exe": "C:/Program Files/Google/Chrome/Application/chrome.exe",
     "headless": false,
     "user_data_dir": "data/chrome_profile",
     "slow_mo_ms": 60,
@@ -479,7 +479,7 @@
   "per_job_image": false,
   "llm": {
     "enabled": false,
-    "base_url": "data/resume.docx",
+    "base_url": "https://api.deepseek.com/v1",
     "model": "deepseek-chat",
     "api_key_env": "DEEPSEEK_API_KEY",
     "api_key": "",
@@ -495,5 +495,39 @@
     "resume_files": [
       "resume.docx"
     ]
+  },
+  "direction": {
+    "_说明": "方向词表。留空则用内置的嵌入式方向默认值；改这里即可切到其他岗位方向，无需改代码。",
+    "_示例_Java后端": {
+      "strong": [
+        "java",
+        "spring",
+        "后端开发",
+        "服务端",
+        "微服务"
+      ],
+      "weak": [
+        "后端",
+        "api",
+        "分布式"
+      ],
+      "exclude": [
+        "前端",
+        "算法",
+        "嵌入式",
+        "单片机",
+        "测试",
+        "销售"
+      ],
+      "skill_dict": [
+        "Java",
+        "Spring Boot",
+        "MySQL",
+        "Redis",
+        "Kafka",
+        "Docker"
+      ],
+      "llm_background": "Java 后端方向，熟悉 Spring Boot、MySQL、Redis"
+    }
   }
 }

@@ -160,6 +160,49 @@ def normalize_job(raw: dict) -> dict:
     }
 
 
+# ============================================================
+# 方向词表的默认值（嵌入式方向）
+#
+# 这些默认值等价于原硬编码常量。要转向其他岗位方向，不需要改这个文件，
+# 在 config.json 里加 "direction" 节覆盖对应字段即可：
+#
+#   "direction": {
+#     "strong": ["java", "spring", "后端开发"],
+#     "weak":   ["服务端", "api"],
+#     "exclude": ["前端", "算法", "嵌入式"],
+#     "skill_dict": ["Java", "Spring Boot", "MySQL", "Redis"],
+#     "llm_background": "Java 后端方向，熟悉 Spring Boot、MySQL、Redis"
+#   }
+# ============================================================
+DEFAULTS: dict[str, list[str]] = {
+    "strong": MCU_RTOS_STRONG,
+    "weak": MCU_RTOS_WEAK,
+    "exclude": DIRECTION_EXCLUDE,
+    "exp_reject": EXP_REJECT,
+    "exp_accept": EXP_ACCEPT,
+    "weekend_ok": WEEKEND_OK,
+    "weekend_bad": WEEKEND_BAD,
+    "school_bad": ["985", "211", "双一流", "统招一本", "重点本科", "硕士"],
+    # 标题含 linux 时，只有命中这些词才放行（避免纯 Linux/应用层岗位混进来）
+    "linux_guard": ["mcu", "单片机", "stm32", "rtos", "freertos"],
+    "senior_bad": ["高级", "资深", "专家", "主管", "经理", "架构师", "主任", "组长",
+                   "负责人", "总监", "senior", "leader", "principal", "staff"],
+}
+
+
+def direction_cfg(cfg: dict) -> dict:
+    """合并用户配置与默认词表。config 里给了的非空列表优先。"""
+    out = {k: list(v) for k, v in DEFAULTS.items()}
+    user = cfg.get("direction") or {}
+    for k in out:
+        v = user.get(k)
+        if isinstance(v, list) and v:
+            out[k] = [str(x) for x in v]
+    out["skill_dict"] = list(user.get("skill_dict") or [])
+    out["llm_background"] = str(user.get("llm_background") or "")
+    return out
+
+
 def _reject(reason: str, matched: list[str] | None = None) -> dict:
     return {"score": 0, "reasons": [reason], "rejected": True,
             "reject_reason": reason, "matched_skills": matched or []}
@@ -173,36 +216,34 @@ def score_job(job: dict, profile: dict, cfg: dict) -> dict:
     company = job["company"]
     title_l = title.lower()
     reasons: list[str] = []
+    D = direction_cfg(cfg)          # 方向词表（可由 config.direction 覆盖）
 
     # ---------- 1. 方向硬过滤（MCU + RTOS） ----------
-    if any(kw in title_l for kw in DIRECTION_EXCLUDE):
-        hit = next(kw for kw in DIRECTION_EXCLUDE if kw in title_l)
-        return _reject(f"方向不符：岗位标题含「{hit}」，非 MCU+RTOS 方向")
+    if any(kw in title_l for kw in D["exclude"]):
+        hit = next(kw for kw in D["exclude"] if kw in title_l)
+        return _reject(f"方向不符：岗位标题含「{hit}」")
 
-    strong_hit = [k for k in MCU_RTOS_STRONG if k in title_l]
-    weak_hit = [k for k in MCU_RTOS_WEAK if k in title_l]
+    strong_hit = [k for k in D["strong"] if k in title_l]
+    weak_hit = [k for k in D["weak"] if k in title_l]
     # 纯 Linux 方向（标题含 linux 且无 MCU/单片机/RTOS 字眼）不符合"MCU+RTOS"
-    if "linux" in title_l and not any(k in title_l for k in ["mcu", "单片机", "stm32", "rtos", "freertos"]):
-        return _reject("方向不符：纯 Linux 方向，简历只做过 FreeRTOS + MCU 裸机")
+    if "linux" in title_l and not any(k in title_l for k in D["linux_guard"]):
+        return _reject("方向不符：纯 Linux 应用层方向，与目标方向不匹配")
     if not strong_hit and not weak_hit:
         # 标题完全不含嵌入式相关词 → 直接拒绝。
         # 之前用 JD 兜底，结果把「阿里巴巴外贸业务员（五金紧固件）」放进来了
         # （JD 里提到五金件的规格/电控，混过了关键词检查）。
-        return _reject("方向不符：标题不含嵌入式/MCU/单片机等关键词")
+        return _reject("方向不符：标题不含目标方向的关键词")
 
     # ---------- 1a2. 学历门槛过滤（用户是民办二本） ----------
     # 标题明写 985/211/双一流/统招一本 的岗位，简历关就过不了，别浪费沟通额度
-    SCHOOL_BAD = ["985", "211", "双一流", "统招一本", "重点本科", "硕士"]
-    school_hit = [k for k in SCHOOL_BAD if k in title]
+    school_hit = [k for k in D["school_bad"] if k in title]
     if school_hit:
-        return _reject(f"学历门槛：标题含「{school_hit[0]}」，民办二本不符合")
+        return _reject(f"学历门槛：标题含「{school_hit[0]}」")
 
     # ---------- 1b. 级别硬过滤（用户是 2027 届应届生，中高级岗不适合） ----------
-    SENIOR_BAD = ["高级", "资深", "专家", "主管", "经理", "架构师", "主任", "组长",
-                  "负责人", "总监", "senior", "leader", "principal", "staff"]
-    senior_hit = [k for k in SENIOR_BAD if k in title_l]
+    senior_hit = [k for k in D["senior_bad"] if k in title_l]
     if senior_hit:
-        return _reject(f"岗位级别偏高：标题含「{senior_hit[0]}」，应届生不适合")
+        return _reject(f"岗位级别偏高：标题含「{senior_hit[0]}」")
 
     for kw in f.get("exclude_company_keywords", []):
         if kw in company:
@@ -210,15 +251,15 @@ def score_job(job: dict, profile: dict, cfg: dict) -> dict:
 
     # ---------- 2. 经验硬过滤（应届/无经验） ----------
     exp_all = (job["experience"] + " " + job["tag_text"]).replace(" ", "")
-    for kw in EXP_REJECT:
+    for kw in D["exp_reject"]:
         if kw.replace(" ", "") in exp_all:
-            return _reject(f"经验门槛不符：要求「{kw}」，非应届/无经验岗位")
+            return _reject(f"经验门槛不符：要求「{kw}」")
 
     # ---------- 3. 双休硬过滤（写了单休/大小周才拦，没写视为待核实） ----------
     wk_text = (job["tag_text"] + " " + job["jd"]).lower()
-    for kw in WEEKEND_BAD:
+    for kw in D["weekend_bad"]:
         if kw in wk_text:
-            return _reject(f"作息不符：岗位标注「{kw}」，用户要求双休")
+            return _reject(f"作息不符：岗位标注「{kw}」")
 
     # ---------- 4. 薪资硬过滤（严格口径：岗位区间必须整体落在 7K–13K 内） ----------
     # 用户 2026-11-07 20:57 明确：超出或低于 7–13K 的都不投，不给任何容忍带。
@@ -329,10 +370,10 @@ def score_job(job: dict, profile: dict, cfg: dict) -> dict:
         score += 3
         reasons.append(size_note)
     wk = job["tag_text"] + " " + job["jd"]
-    if any(k in wk for k in WEEKEND_BAD):
+    if any(k in wk for k in D["weekend_bad"]):
         score -= 6
         reasons.append("标签/JD 出现单休或大小周")
-    elif any(k in wk for k in WEEKEND_OK):
+    elif any(k in wk for k in D["weekend_ok"]):
         score += 3
         reasons.append("标明双休")
 
