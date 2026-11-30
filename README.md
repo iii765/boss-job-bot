@@ -151,10 +151,10 @@ data/sent.jsonl   投递记录
 
 **开箱即用**：嵌入式软件、单片机开发、MCU、固件、驱动/BSP。
 
-**需要改造**（改 `matcher.py` 里的方向词表，约 1 小时）：
-Java/前端/后端、算法、产品经理、测试、运营等任何非嵌入式方向。
+**切换其他方向**：在 `config.json` 的 `direction` 节填入目标方向的词表即可，
+**不需要改代码**（2026-11-30 已完成词表外置）。详见文末「适配其他方向」。
 
-原因见下表——只有搜索参数是配置项，方向判断逻辑是硬编码的：
+配置项一览：
 
 | 项 | 位置 | 是否可配 |
 |---|---|---|
@@ -165,10 +165,13 @@ Java/前端/后端、算法、产品经理、测试、运营等任何非嵌入�
 | 标题排除词 | `config.json` → `filters.exclude_title_keywords` | ✅ |
 | 招呼语（固定/LLM） | `config.json` → `message` / `llm` | ✅ |
 | 简历信息 | `profile.json` | ✅ |
-| **方向白名单** | `matcher.py` → `MCU_RTOS_STRONG` / `MCU_RTOS_WEAK` | ❌ 硬编码 |
-| **方向排除表** | `matcher.py` → `DIRECTION_EXCLUDE`（47 项） | ❌ 硬编码 |
-| **经验/学历/级别过滤** | `matcher.py` → `EXP_REJECT` / `SCHOOL_BAD` / `SENIOR_BAD` | ❌ 硬编码 |
-| **LLM 提示词与技能词典** | `llm_message.py` / `jd_message.py` | ❌ 硬编码 |
+| 方向白名单 | `config.json` → `direction.strong` / `direction.weak` | ✅ |
+| 方向排除表 | `direction.exclude` | ✅ |
+| 经验/学历/级别过滤 | `direction.exp_reject` / `school_bad` / `senior_bad` | ✅ |
+| 技能词典 | `direction.skill_dict` | ✅ |
+| 方向背景描述 | `direction.llm_background` | ✅ |
+
+以上全部有嵌入式默认值，留空就用默认。
 
 ## 快速开始
 
@@ -286,31 +289,40 @@ AUTO.bat send 10        投递 10 条
 
 ## 适配其他方向
 
-要把这个工具用于其他岗位方向，按顺序改三处：
+**只改 `config.json`，不用动代码。** 在 `direction` 节填目标方向的词表：
 
-**① `matcher.py` 的方向词表**
-
-```python
-# 原来（嵌入式）
-MCU_RTOS_STRONG = ["嵌入式软件", "单片机", "mcu", "固件开发", ...]
-
-# 改成（例如 Java 后端）
-MCU_RTOS_STRONG = ["java", "spring", "后端开发", "服务端", ...]
-DIRECTION_EXCLUDE = ["前端", "算法", "嵌入式", "测试", ...]
+```jsonc
+"direction": {
+  "strong":  ["java", "spring", "后端开发", "服务端", "微服务"],
+  "weak":    ["后端", "api", "分布式"],
+  "exclude": ["前端", "算法", "嵌入式", "单片机", "测试", "销售"],
+  "skill_dict": ["Java", "Spring Boot", "MySQL", "Redis", "Kafka"],
+  "llm_background": "Java 后端方向，熟悉 Spring Boot、MySQL、Redis"
+}
 ```
 
-**② `llm_message.py` 的 SYSTEM 提示词**
+同时记得改 `search.keywords`（搜索词）和 `search.cities`（城市）。
 
-里面写了嵌入式背景和项目示例（STM32L471、FreeRTOS 之类），要换成目标方向的。
+**验证**：先跑 dry-run 看判定结果对不对
 
-**③ `jd_message.py` 的技能词典**
-
-```python
-# 现在是 STM32 / GD32 / MCU / Cortex-M / FreeRTOS / uC/OS ...
-# 改成目标方向的技术栈
+```bash
+python collect_cdp.py --pages 4
+python rank_cdp.py            # 看筛选出来的岗位是否符合预期
+python send_cdp.py --limit 1 --dry
 ```
 
-改完跑 `python send_cdp.py --limit 1 --dry`，看生成的招呼语对不对，再真投。
+以下字段没配就走嵌入式默认值，不会报错：
+
+| 字段 | 默认值 |
+|---|---|
+| `strong` | 嵌入式软件/嵌入式开发/单片机/mcu/固件开发/rtos… |
+| `weak` | 嵌入式/电子工程师/驱动开发/c语言开发/物联网/iot |
+| `exclude` | 48 项，含算法/前端/后端/测试/销售等 |
+| `exp_reject` | 1-3年/3-5年/5年以上… |
+| `school_bad` | 985/211/双一流/统招一本/重点本科/硕士 |
+| `senior_bad` | 高级/资深/专家/主管/经理/架构师… |
+| `linux_guard` | mcu/单片机/stm32/rtos/freertos |
+| `skill_dict` | STM32/GD32/MCU/Cortex-M/FreeRTOS/UART/SPI/I2C… |
 
 ## 已知限制
 
